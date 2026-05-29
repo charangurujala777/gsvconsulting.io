@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSV Consulting Services - Global Recruitment & HR Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5B9F8E;
+            --accent-teal: #4A8C7E;
+            
+            /* Light Theme */
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F1E8;
+            --bg-tertiary: #F3F4F6;
+            --text-primary: #1F2937;
+            --text-secondary: #4B5563;
+            --border-color: #E5E7EB;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Dark Theme */
+        :root.dark-theme {
+            --bg-primary: #0F1419;
+            --bg-secondary: #1A1F2E;
+            --bg-tertiary: #252D3D;
+            --text-primary: #F5F1E8;
+            --text-secondary: #B8BCC8;
+            --border-color: #3D4556;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--accent-teal) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-teal);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-teal);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background-color: var(--primary-teal);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-teal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91, 159, 142, 0.25);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(91, 159, 142, 0.05) 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(91, 159, 142, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+            animation-delay: 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease;
+            animation-delay: 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            color: var(--primary-teal);
+            padding: 0.7rem 1.8rem;
+            border: 2px solid var(--primary-teal);
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .secondary-button:hover {
+            background-color: var(--primary-teal);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-teal);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--accent-teal) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-teal));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .highlight {
+            color: var(--primary-teal);
+            font-weight: 700;
+        }
+
+        /* Leadership Section */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .leader-card {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .leader-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-teal));
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .leader-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-title {
+            color: var(--primary-teal);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Services Section */
+        .service-item {
+            background: var(--bg-tertiary);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-teal);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            background: var(--bg-primary);
+            box-shadow: var(--shadow);
+            border-left-color: var(--accent-teal);
+        }
+
+        .service-item h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .service-item p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Form Styles */
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: var(--bg-tertiary);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px rgba(91, 159, 142, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: var(--accent-teal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91, 159, 142, 0.3);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-box {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            color: var(--primary-teal);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .info-box p {
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0A0E14;
+            color: var(--text-primary);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        :root.dark-theme footer {
+            background-color: #0A0E14;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-teal);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 0.7rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-teal);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background-color: var(--primary-teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent-teal);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 0.8rem 0;
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button,
+            .secondary-button {
+                width: 100%;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .about-text h2 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                top: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section" onclick="navigateTo('home')">
+                <div class="logo-icon">✓</div>
+                <div class="logo-text">GSV</div>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#about" onclick="navigateTo('about')">About</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Services</a></li>
+                    <li><a href="#careers" onclick="navigateTo('careers')">Careers</a></li>
+                    <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button" onclick="navigateTo('contact')">Get Started</button>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Connecting the Right Talent to the Right Source</h1>
+                <p>Global recruitment and HR solutions that build lasting relationships and drive organizational success.</p>
+                <div class="hero-buttons">
+                    <button class="cta-button" onclick="navigateTo('services')">Explore Services</button>
+                    <button class="secondary-button" onclick="navigateTo('careers')">Join Our Network</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div style="margin-bottom: 4rem;">
+                <h2 class="section-title">Why Choose GSV?</h2>
+                <p class="section-subtitle">Leading recruitment solutions trusted by organizations globally</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">🌍</div>
+                        <h3>Global Reach</h3>
+                        <p>Connecting talented professionals with opportunities across the world, spanning multiple industries and geographies.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤝</div>
+                        <h3>Trust & Reliability</h3>
+                        <p>Built on integrity and transparency, we deliver consistent, dependable results that foster long-term partnerships.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📈</div>
+                        <h3>Retention Focus</h3>
+                        <p>Our mission goes beyond placements—we ensure lasting relationships that reduce attrition and boost employee satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #F5F1E8, rgba(91, 159, 142, 0.05)); padding: 3rem 2rem; border-radius: 10px; text-align: center; border: 1px solid #E5E7EB;">
+                <h2 style="color: var(--dark-navy); margin-bottom: 1rem; font-size: 1.8rem;">Founded in 2026</h2>
+                <p style="color: var(--text-gray); margin-bottom: 1rem; font-size: 1.05rem;">GSV Consulting Services began its journey in Hyderabad with a vision to transform recruitment into a relationship-driven process. Partnered with Anika Technologies, we deliver comprehensive HR services and talent acquisition solutions.</p>
+                <p style="color: var(--primary-teal); font-weight: 600;">Led by Srivani Gurujala, Founder & CEO</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page-section">
+        <div class="container">
+            <h1 class="section-title">About GSV Consulting Services</h1>
+            <p class="section-subtitle">Our story, mission, and commitment to excellence</p>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Journey</h2>
+                    <p>Founded in 2026 in Hyderabad, <span class="highlight">GSV Consulting Services Pvt Ltd</span> was born out of a vision to transform recruitment into a relationship-driven process. Through a strategic partnership with <span class="highlight">Anika Technologies</span>, we began delivering comprehensive HR services and talent acquisition solutions.</p>
+                    <p>Our mission is simple yet powerful: <span class="highlight">"Connecting the right talent to the right source."</span> We believe that successful recruitment is more than filling positions—it's about building futures and creating lasting connections between employers and employees.</p>
+                </div>
+                <div class="about-image">
+                    <span>🎯</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 style="font-size: 2rem; color: var(--dark-navy); margin-bottom: 2rem; text-align: center;">Our Core Values</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">✨</div>
+                        <h3>Integrity</h3>
+                        <p>We uphold the highest ethical standards in every interaction, ensuring transparency and trust with clients and candidates.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💡</div>
+                        <h3>Innovation</h3>
+                        <p>We embrace modern recruitment strategies and solutions, continuously evolving to meet the dynamic needs of the global workforce.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🌐</div>
+                        <h3>Global Outlook</h3>
+                        <p>We connect talent across borders, bringing diverse opportunities and perspectives to organizations worldwide.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 style="font-size: 2rem; color: var(--dark-navy); margin-bottom: 2rem; text-align: center;">Our Leadership</h2>
+                <div class="leadership-grid">
+                    <div class="leader-card">
+                        <div class="leader-avatar">👩‍💼</div>
+                        <h3>Srivani Gurujala</h3>
+                        <div class="leader-title">Founder & CEO</div>
+                        <p style="color: var(--text-gray); line-height: 1.7;">With a passion for connecting people and opportunities, Srivani founded GSV Consulting Services to revolutionize the recruitment industry. Her vision drives our mission to build meaningful, lasting relationships between organizations and talent.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES PAGE -->
+    <section id="services" class="page-section">
+        <div class="container">
+            <h1 class="section-title">Our Services</h1>
+            <p class="section-subtitle">Comprehensive recruitment and HR solutions tailored to your needs</p>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 style="font-size: 1.8rem; color: var(--dark-navy); margin-bottom: 2rem;">What We Offer</h2>
+                
+                <div class="service-item">
+                    <h3>🌍 Global Recruitment</h3>
+                    <p>We connect skilled professionals with opportunities across the globe. Our recruitment process identifies the right talent for the right role, ensuring cultural fit, skill alignment, and long-term success. We leverage industry expertise to bridge the gap between exceptional candidates and organizations seeking to grow.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>🤝 HR Services</h3>
+                    <p>From employee onboarding to policy development, we offer comprehensive HR support that empowers organizations. Our HR services are built to enhance employee satisfaction, strengthen organizational culture, and streamline operations for sustainable growth.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>🎯 Talent Acquisition</h3>
+                    <p>We design customized talent acquisition strategies that go beyond traditional hiring. By leveraging modern tools, data-driven insights, and industry knowledge, we help companies attract, engage, and retain top talent in competitive markets.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>📊 Retention & Relationship Building</h3>
+                    <p>Our focus doesn't end with recruitment. We help organizations maintain high retention rates by fostering strong employer-employee relationships, ensuring stability and growth for both companies and their teams.</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--light-cream), var(--white)); padding: 2.5rem; border-radius: 10px; border: 1px solid var(--border-light); margin-top: 2rem;">
+                <h2 style="color: var(--dark-navy); margin-bottom: 1.5rem; font-size: 1.6rem;">Why Partner With Us?</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <p style="color: var(--primary-teal); font-weight: 700; margin-bottom: 0.5rem;">✓ Proven Expertise</p>
+                        <p style="color: var(--text-gray);">Years of experience in global recruitment and HR solutions.</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--primary-teal); font-weight: 700; margin-bottom: 0.5rem;">✓ Strategic Partnership</p>
+                        <p style="color: var(--text-gray);">Backed by Anika Technologies for enhanced solutions.</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--primary-teal); font-weight: 700; margin-bottom: 0.5rem;">✓ Retention Focus</p>
+                        <p style="color: var(--text-gray);">Commitment to building long-lasting employee relationships.</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--primary-teal); font-weight: 700; margin-bottom: 0.5rem;">✓ Global Reach</p>
+                        <p style="color: var(--text-gray);">Connecting talent and opportunities worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREERS PAGE -->
+    <section id="careers" class="page-section">
+        <div class="container">
+            <h1 class="section-title">Join Our Talent Network</h1>
+            <p class="section-subtitle">Build your career with opportunities matched to your potential</p>
+
+            <div class="about-content" style="margin-bottom: 3rem;">
+                <div class="about-text">
+                    <h2>Career Opportunities</h2>
+                    <p>At GSV Consulting Services Pvt Ltd, we believe that every career is a journey, and we're here to help you take the next step. Whether you're a seasoned professional or just starting out, we connect you with opportunities that match your skills, aspirations, and values.</p>
+                    <p>Our global network spans multiple industries and geographies. We work with leading organizations to bring you the best opportunities in your field.</p>
+                </div>
+                <div class="about-image" style="background: linear-gradient(135deg, #5B9F8E, #4A8C7E);">
+                    <span>🚀</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 style="font-size: 1.8rem; color: var(--dark-navy); margin-bottom: 2rem; text-align: center;">Why Work With Us?</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">🌍</div>
+                        <h3>Global Opportunities</h3>
+                        <p>Access to roles across industries and geographies with leading organizations worldwide.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤝</div>
+                        <h3>Trusted Partnerships</h3>
+                        <p>We collaborate with reputable organizations to bring you quality opportunities that align with your career goals.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📈</div>
+                        <h3>Career Growth</h3>
+                        <p>We focus on long-term success, helping you build a sustainable career path with meaningful advancement opportunities.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--light-gray); padding: 2rem; border-radius: 10px; text-align: center; margin-bottom: 3rem;">
+                <h3 style="color: var(--dark-navy); margin-bottom: 1rem; font-size: 1.4rem;">Ready to Explore Opportunities?</h3>
+                <p style="color: var(--text-gray); margin-bottom: 1.5rem;">Submit your resume and let us connect you with the right opportunity.</p>
+                <button class="cta-button" onclick="navigateTo('contact')">Get in Touch</button>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--primary-teal), var(--accent-teal)); color: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                <p style="font-size: 1.1rem; line-height: 1.8;">"We don't just place candidates—we build futures. Our commitment is to help you find not only a job but a career that inspires and sustains you."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <h1 class="section-title">Get in Touch</h1>
+            <p class="section-subtitle">We'd love to hear from you. Contact us to discuss how we can help.</p>
+
+            <div class="contact-info">
+                <div class="info-box">
+                    <h3>📍 Office Location</h3>
+                    <p>GSV Consulting Services Pvt Ltd<br>Hyderabad, Telangana, India</p>
+                </div>
+                <div class="info-box">
+                    <h3>📞 Phone</h3>
+                    <p>+91 85228 36087<br>Available during business hours</p>
+                </div>
+                <div class="info-box">
+                    <h3>📧 Email</h3>
+                    <p>Srivanigurujala@gsvconsult.com<br>careers@gsvconsult.com</p>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" required placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea required placeholder="Tell us more about your inquiry..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+
+            <div style="background: linear-gradient(135deg, var(--light-cream), var(--white)); padding: 2rem; border-radius: 10px; text-align: center; border: 1px solid var(--border-light);">
+                <h3 style="color: var(--dark-navy); margin-bottom: 1rem;">Follow Us</h3>
+                <div class="social-links" style="justify-content: center;">
+                    <div class="social-icon" title="LinkedIn">in</div>
+                    <div class="social-icon" title="Twitter">𝕏</div>
+                    <div class="social-icon" title="Facebook">f</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GSV Consulting Services</h4>
+                <p>Connecting the right talent to the right source. Recruitment and HR solutions that build lasting relationships.</p>
+                <div class="social-links">
+                    <div class="social-icon">in</div>
+                    <div class="social-icon">𝕏</div>
+                    <div class="social-icon">f</div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#home" onclick="navigateTo('home')">Home</a>
+                <a href="#about" onclick="navigateTo('about')">About Us</a>
+                <a href="#services" onclick="navigateTo('services')">Services</a>
+                <a href="#careers" onclick="navigateTo('careers')">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <a href="#services" onclick="navigateTo('services')">Global Recruitment</a>
+                <a href="#services" onclick="navigateTo('services')">HR Services</a>
+                <a href="#services" onclick="navigateTo('services')">Talent Acquisition</a>
+                <a href="#services" onclick="navigateTo('services')">Retention Solutions</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Hyderabad, Telangana, India</p>
+                <p>Srivanigurujala@gsvconsult.com</p>
+                <p>+91 85228 36087</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GSV Consulting Services Pvt Ltd. All rights reserved. | Partnered with Anika Technologies</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function navigateTo(page) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show selected section
+            const selectedSection = document.getElementById(page);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            closeMenu();
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('active');
+        }
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.querySelector('.hamburger');
+            const header = document.querySelector('header');
+
+            if (!header.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
